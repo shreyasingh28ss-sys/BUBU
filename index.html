@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Book</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Georgia", serif;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255,255,255,0.8);
+    animation: floatUp linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+}
+
+/* Book */
+.book {
+    width: 340px;
+    height: 460px;
+    perspective: 1500px;
+    position: relative;
+}
+
+/* Page */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #ff5f6d, #ffc371);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    transform-origin: left;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+    padding: 22px;
+    color: #fff;
+}
+
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* Page content */
+.page-content {
+    backface-visibility: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page h2 {
+    font-weight: normal;
+    text-align: center;
+}
+
+.page p {
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* GIF */
+.gif-box {
+    background: rgba(255,255,255,0.25);
+    padding: 10px;
+    border-radius: 14px;
+    width: 100%;
+}
+
+.gif-box img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* Arrow */
+.next {
+    font-size: 26px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* Page order */
+.page:nth-child(1) { z-index: 5; }
+.page:nth-child(2) { z-index: 4; }
+.page:nth-child(3) { z-index: 3; }
+.page:nth-child(4) { z-index: 2; }
+.page:nth-child(5) { z-index: 1; }
+
+/* Last page fix */
+.page.last .page-content {
+    justify-content: flex-start;
+}
+
+.page.last p {
+    margin-top: 12px;
+}
+
+/* 🔒 DATE LOCK */
+.lock-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #ff758c, #ff7eb3);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.lock-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.lock-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.lock-input {
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+    width: 160px;
+}
+
+.lock-btn {
+    margin-top: 12px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: none;
+    background: #fff;
+    color: #ff5f6d;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.lock-error {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #fff;
+    opacity: 0;
+}
+
+.lock-error.show {
+    opacity: 1;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+<!-- PAGE 1 (LOCKED) -->
+<div class="page">
+    <div class="lock-overlay" id="lock">
+    <div class="lock-title">Enter password</div>
+
+    <!-- NEW LINE -->
+    <div style="font-size:12px; margin-bottom:10px; color:#fff; opacity:0.9;">
+        ur BIRTHDATE + my BIRTHDATE 🎂💖
+    </div>
+
+    <input class="lock-input" id="lockInput" placeholder="password">
+    <button class="lock-btn" id="unlockBtn">Unlock</button>
+    <div class="lock-error" id="lockError">Wrong password💔</div>
+</div>
+
+
+    <div class="page-content">
+        <h2>Happy Valentine’s Day Hariom(BUBUU)🌹💌</h2>
+        <p>
+            I lOVE U Harii🫠<br><br>
+             This is for you HARII, my BUBU!! from ur BABU(SHREYA)🌹💌i ,<br>
+             Turn the pages.
+        </p>
+        <div class="next" style="display:none;">➡️</div>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <div class="page-content">
+        <h2 style="font-size:20px;">WILL YOU BE MY VALENTINE? 🫠🌹</h2>
+        <div class="gif-box">
+            <img src="https://media.tenor.com/hmYv6-dCkGgAAAAi/bubu-dudu-bubu.gif">
+        </div>
+        <p >
+            I lOVE YOU so muchhhh Babyy 🐻<br>
+            U are my Whole World,I can't imagine my life without uhh Harii🫠
+        </p>
+        <div class="next">➡️</div>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+    <div class="page-content">
+        <h2 style="font-size:15px;">I REALLY MISS U HARIII💌</h2>
+        <div class="gif-box">
+            <img src="https://media.tenor.com/0BlLAI6vIhoAAAAi/tkthao219-bubududu.gif">
+        </div>
+        <p >
+            This Long Distance Suckss,
+            but one day this long distance will end 😓
+            and we will be together happy happy ....🫠
+        </p>
+        <div class="next">➡️</div>
+    </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+    <div class="page-content">
+        <h2 style="font-size:20px;">ONE DAY WE WILL GET MARRIED✨</h2>
+        <div class="gif-box">
+            <img src="https://media.tenor.com/5T9NoewNL9EAAAAi/bubu-dudu.gif">
+        </div>
+        <p>
+             I am dying to live together,one day we will marry nd having our kids and pets🫠,
+             mere se nhi hota ye long distance🥹❤️
+        </p>
+        <div class="next">➡️</div>
+    </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page last">
+    <div class="page-content">
+        <h2>Forever ❤️</h2>
+        <p>
+            This is the last page,<br>
+            but not the end.<br>
+            Few lines for you 🌹<br><br>
+            I LOVE U HARI MY BABUU🥰<br>
+            U deserve all the happiness babyy, tu bahut strong h harii<br>
+            Bt u dont need to be strong mere samne, U know n tu sab kuch share kr skta h mere se,<br>
+            I want to know each nd everything about u...koi pain koi happiness...kuch v problem ho anything i will be always there for you🫠<br>
+            Nd i wil never leave u...kitta v jhgda ho jaye we will work out on that🙃<br>
+            I do love you more than you could ever imagine,💌<br>
+            Happy valentine's day🙃🌹💌
+        </p>
+    </div>
+</div>
+
+</div>
+
+<script>
+/* Page flip */
+document.querySelectorAll(".page").forEach(page => {
+    const next = page.querySelector(".next");
+    if (next) next.onclick = () => page.classList.add("flipped");
+});
+
+/* Date unlock */
+const correctPassword = "1028";
+const lock = document.getElementById("lock");
+const input = document.getElementById("lockInput");
+const btn = document.getElementById("unlockBtn");
+const error = document.getElementById("lockError");
+const firstArrow = document.querySelector(".page .next");
+
+btn.onclick = () => {
+    if (input.value.trim() === correctPassword) {
+        lock.classList.add("hidden");
+        firstArrow.style.display = "block";
+    } else {
+        error.classList.add("show");
+        lock.style.animation = "shake 0.4s";
+        setTimeout(() => lock.style.animation = "", 400);
+    }
+};
+
+/* Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 24) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
